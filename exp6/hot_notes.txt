@@ -1,0 +1,1 @@
+per la qudra run 2 è a 300 Hz e la run 1 è a 100 Hz mentre per la triangolare il contrario (run 1 300Hz, run 2 100 Hz)

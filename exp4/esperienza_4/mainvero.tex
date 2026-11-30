@@ -1,0 +1,118 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{soul}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{helvet}
+\usepackage{amsmath}
+\usepackage{mathbbol}
+\title{Esperienza 4 - Oscilloscopio}
+\author{}
+\date{11 Novembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Giochini con l'oscilloscopio}
+\begin{itemize}
+    \item \textbf{Stabilire lo zero del potenziale}: \ul{Impostata la modalità Y-t, il trigger in automatico (AUTO) e la visualizzazione di un solo canale (CH1)}, premendo il tasto GND e muovendo la manopola dell'offset verticale si posiziona la traccia orizzontale su una linea di riferimento.
+    
+    \item \textbf{Misurare la d.d.p. del generatore in continua}: è sufficiente collegare la boccola nera del generatore alla messa a terra dell'oscilloscopio e la boccola rossa al CH1. Quello che ci aspettiamo di vedere sullo schermo è una linea orizzontale continua, motivo per cui conviene lasciare il trigger in modalità AUTO. Eventuali problemi nella visualizzazione sono legati alla sensibilità (da correggere tramite la manopola VOLT/DIV per dare la giusta spaziatura verticale) o alla velocità di spazzata (da regolare agendo su TIME/DIV). 
+
+    \item \textbf{Misurare la d.d.p. del generatore con il potenziometro}: si collegano le boccole nera e rossa del generatore agli estremi del potenziometro. Successivamente, si collega il terminale del potenziometro a potenziale minore alla terra dell'oscilloscopio e il terminale centrale al CH1.
+
+    \item \textbf{Vedere come cambia la visualizzazione cambiando il valore del segnale considerato dal trigger}: si collega l'oscilloscopio al generatore di funzioni (boccola nera alla terra, boccola rossa al CH1). Inizialmente conviene operare in continua (DC). Dopo aver impostato lo zero del potenziale, osserviamo cosa accade cambiando la forma d'onda (mantenendola simmetrica, cioè senza estrarre la manopola del duty cycle: questo garantisce un'onda quadra con duty cycle 50/50, un'onda triangolare con pendenza di salita uguale a quella di discesa e una sinusoide simmetrica). Modificando il livello del trigger (ora in modalità NORM), ci aspettiamo che l'onda, nel caso di una triangolare o di una sinusoidale, cambi fase iniziale. Variando il comando "slope", possiamo osservare come il livello di innesco cambi a seconda che avvenga sul fronte di salita o di discesa. Se modifichiamo la sorgente (source), ci aspettiamo che l'onda non sia più stabile o non venga visualizzata a meno che non sia impostata su LINE, la quale utilizza la frequenza della rete elettrica come riferimento.
+
+    \item \textbf{Aggiungere un offset}: poiché nel punto precedente stavamo già operando in DC, l'aggiunta di un offset ci permette di traslare verticalmente la forma d'onda. Bisogna ricordare che aggiungere un offset dal generatore è molto diverso dallo spostare manualmente la traccia tramite l'oscilloscopio, poiché l'offset comporta la sovrapposizione fisica di un segnale continuo a quello variabile. Passando alla visualizzazione in alternata (AC), ci aspettiamo che per un breve istante l'onda si sposti, per poi tornare centrata nella posizione originaria; questo accade perché la modalità AC elimina la componente continua del segnale. ATTENZIONE a non superare la massima ampiezza erogabile dal generatore di funzioni: in tal caso l'onda si deformerebbe, un fenomeno distorsivo che per questa misurazione non ci interessa.
+
+    \item \textbf{Cambiare la frequenza dal generatore di funzioni}: agendo sulla manopola della frequenza scendendo a valori bassi, potremmo osservare un'onda instabile a causa del rumore spurio o delle interferenze con la frequenza di rete. Questo è il motivo per cui il trigger potrebbe faticare a innescare correttamente il segnale.
+
+    \item \textbf{Vedere come si comporta un'onda quadra in AC quando la frequenza è bassa}: una frequenza bassa corrisponde a un periodo molto lungo. Poiché la modalità AC cerca di far passare solo le componenti a frequenza più elevata (filtrando la componente continua), l'onda quadra subirà inevitabilmente una distorsione temporale(cond??).
+
+    \item \textbf{Visualizzare il segnale TTL}: prelevando il segnale tramite un cavo coassiale dall'uscita TTL sul retro del generatore di funzioni, basta collegare il cavo al canale due (CH2) per visualizzare un'onda quadra fissa. Regolando il livello del trigger su questo canale, lo si può utilizzare come segnale di riferimento.
+
+    \item \textbf{ALT/CHOP}: queste due opzioni permettono la visualizzazione di due canali utilizzando un solo fascio elettronico. In modalità ALT, l'oscilloscopio disegna alternativamente un'intera spazzata per un canale e poi per l'altro. In modalità CHOP, la singola spazzata viene frammentata in piccoli intervalli temporali, nei quali la traccia commuta rapidissimamente tra un canale e l'altro.
+
+    \item \textbf{Osservare l'effetto dei tasti ADD e INV}
+    
+    \item \textbf{Osservare il funzionamento in modalità X-Y}
+\end{itemize}
+
+\section{Misure T, f}
+\begin{itemize}
+    \item Facciamo generare una sinusoide dal generatore di funzioni.
+    \item Riportiamo la frequenza letta sul display del generatore di funzioni (l'incertezza è data dalla fluttuazione dell'ultima cifra sul display).
+    \item Utilizzando i cursori verticali misuriamo il periodo, ovvero la distanza sull'asse orizzontale fra due punti consecutivi in cui l'onda ha la stessa fase (l'incertezza è data dal 3\% dell'errore di calibrazione più l'errore associato allo spostamento minimo del cursore).
+    \item Si calcola la frequenza:
+        \begin{subequations}
+            \begin{equation}
+                    f = \frac{1}{T} 
+            \end{equation}
+            \begin{equation}
+                     \delta_f = \left| - \frac{1}{T^2} \right| \cdot \delta_T
+            \end{equation}
+        \end{subequations}
+\end{itemize}
+
+\section{Misure di potenziale}
+\begin{itemize}
+    \item Generiamo un'onda sinusoidale simmetrica in DC (verificando i limiti di frequenza proposti dal costruttore).
+    \item Colleghiamo un multimetro digitale in parallelo al generatore di funzioni.
+    \item Sul display dell'oscilloscopio, tramite i cursori, misuriamo la tensione picco-picco ($V_{pp}$ - l'incertezza è sempre il 3\% della calibrazione più l'errore di posizionamento del cursore).
+    \item $V_0 = \frac{V_{pp}}{2}$ \quad ($\delta_{V_0} = \frac{V_{0}}{V_{pp}}\delta_{V_{pp}}$ \ oppure \ $\delta_{V_0} = \frac{1}{2} \delta_{V_{pp}}$)
+    \item $V_{rms,att} = \frac{V_0}{\sqrt{2}}$ \quad ($\delta_{V_{rms,att}} = \frac{V_{0}}{V_{rms,att}}\delta_{V_{0}}$ \ oppure \ $\delta_{V_{rms,att}} = \frac{1}{\sqrt{2}} \delta_{V_{0}}$)
+\end{itemize}
+In seguito, si ripete la procedura collegando il multimetro analogico (fase opzionale/skippabile) e successivamente modificando la forma d'onda. Ciò che varia è il valore efficace teorico $V_{rms,att}$, che per l'onda quadra vale $V_0$ e per la triangolare $\frac{V_0}{\sqrt{3}}$.
+In conclusione, valuteremo le discrepanze, aspettandoci che in certi regimi il multimetro si riveli meno affidabile.
+
+\section{Misura della resistenza interna del generatore di funzioni}
+\begin{itemize}
+    \item Innanzitutto collego l'oscilloscopio al generatore di funzioni (in continua) e, dopo aver impostato correttamente lo zero, la velocità di spazzata, la sensibilità e l'accoppiamento DC, mi aspetto di visualizzare una linea orizzontale; misurandone l'altezza in divisioni e moltiplicandola per il fattore di scala in V/DIV, ricavo la d.d.p.
+    \item Collego un resistore noto al generatore di funzioni e pongo l'oscilloscopio in parallelo (in alternativa si utilizza un connettore a T). 
+\end{itemize}
+ATTENZIONE bisogna porre un valore nominalmente simile alla resistenza interna del generatore (50 ohm)
+\section{Misura della resistenza interna dell'oscilloscopio}
+Mettiamo una resistenza $R_c$ collegata ai capi del generatore e colleghiamo ai capi della resistenza $R_c$ colleghiamo l'oscilloscopio che schematizziamo come un voltmetro reale (avente quindi resistenza interna $R_o$).
+Il circuito appena costruito è un paritore di tensione dal quale, risolvemdo il circuito, troviamo la seguente formula per stimare 
+\begin{equation}
+    R_o = \frac{R_c V_o}{R_c I_1 - V_o} 
+    \quad\quad
+    \delta R_o = R_o \left[\left(\frac{\delta R_c}{R_c} + \frac{\delta V_o}{V_o}\right) + \left[ \frac{ \left( \frac{\delta R_c}{R_c} + \frac{\delta I_1}{I_1} \right) R_c I_1 + \delta V_o }{ R_c I_1 - V_o } \right] \right]
+\end{equation}
+Dove: $V_o$ è la lettura dell'oscilloscopio (con relativa incertezza) e $I_1$ e rispettivo errore si riferiscolo alla misura di corrente nel ramo tra il generatore e il nodo che collega $R_c$ e $R_o$ (ho il disegnu su carta).
+
+\section{Misura dello sfasamento fra due segnali}
+
+Dobbiamo calcolare lo sfasamento che c'è tra la TTL e un segnale a nostra scelta di uscita del genertaore. Idealmente questa fase è 0. Questo perché operativamente si usa il segnale TTL per aiutarci a triggerare lo strumento che stiamo usando (nel caso dell'oscilloscopio è forse un po' inutile ma con l'arduino ci permette sempre di partire dallo stesso punto).
+    Guardare disegno fatto sugli appunti. La formula $\Delta\Phi = 2 \pi \frac{\Delta t}{T}$ ci permette di trovare subito $\Phi$ nell'unità di misura chiesta. 
+
+\section{FIGURE DI LISSAJUS}
+
+Dagli appunti della lezione del sommo Massimo D'Elia: \textit{Le equazioni del moto di un oscillatore anrmonico anisotropo sono ortonormali e si possono scrivere nella seguente equazione:}
+
+\begin{equation}
+    \begin{pmatrix}
+        x(t)\\
+        y(t)
+    \end{pmatrix}
+    A_x \begin{pmatrix} 1 \\ 0 \end{pmatrix} \cos(\omega_x t + \Phi_x) + A_y \begin{pmatrix} 0 \\ 1 \end{pmatrix} \cos(\omega_y t + \Phi_y)
+\end{equation}
+
+Riconosciamo in questa forma le equazioni di due sinusoidi. \\
+Ora arriva la parte bella:\\
+Le ampiezze delle due sinusoidi delimitano il rettangolo entro il quale si muove il nostro punto. \\
+La differenza tra le fasi indica la geometria con la quale il punto si muove nello spazio.\\
+IL rapporto delle frequenze ci dice se la curva traccita dal punto si chiude oppure no, nello specifico: se $\frac{\omega_x}{\omega_y} \in \mathbb{Q} $ la curva si chiude altrimenti il punto occupa tutto lo spazio in un tempo finito. E' UNA FIGATA COLOSSALE. Seguono esempi fatti da D'Elia:
+\begin{itemize}
+    \item $\omega_x = \omega_y ; \Phi_x = \Phi_y => $ bisettrice I e III quadrante
+    \item $\omega_x = \omega_y ; \Phi_x = \Phi_y + a \pi$ elisse di grandezza variabile in base al valore di $a$
+    \item $\omega_x = \omega_y ; \Phi_x = \Phi_y \pi$ una circonferenza
+\end{itemize}
+
+Piccolo problema: non ho idea di come si regolino gli sfasamenti su questi generatori, magari chiedendo a fuso ci darà lui qualcosa.
+
+\section{Acqusizione con arduino}
+
+Sarebbe figo da fare non ci vuole nemmeno troppo tempo, vediamo poi lì. Si potrebbe anche solo acquisire e poi si elaborano a casa i valori.
+
+\end{document}
