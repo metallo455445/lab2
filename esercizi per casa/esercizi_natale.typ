@@ -1,0 +1,204 @@
+#import "@preview/zap:0.6.0"
+#set math.equation(numbering: "(1)")
+
+= Esercizio 1
+
+#zap.circuit({
+    import zap: *
+
+    cell("V1", (0, -5), (0, 0), label:$V_1$)
+
+    resistor("R1", (0,0), (5,0), variant:"ieee", i:"i1", label:$R_1$)
+
+    resistor("R2", (5,0), (0,-5), variant:"ieee", i:"i2", label:$R_2$)
+
+    resistor("R", (5,0), (5,-5), variant:"ieee", i:$i_3$, label:$R_3$)
+
+    cell("V2", (7.5,0), (7.5,-5), i:$i_4$, label:$V_2$)
+
+    resistor("R4", (5, -5), (7.5,-5), variant:"ieee", label:$R_4$)
+
+    wire((5,0),(7.5,0))
+    wire((0,-5),(5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+
+Guardado il geneatore $V_1$ in serie con la resistenza $R_1$ noto che posso vederli come un generatore di Thevenin reale, che posso poi convertire in un generatore no Norton reale.
+
+#zap.circuit({
+    import zap: *
+
+    isource("I1", (0, -5), (0, 0), label:$I_1$, i:$i_n$)
+
+    resistor("Re", (2.5,0), (2.5,-5), variant:"ieee", i:$i_1'$, label:$R_1$)
+
+    resistor("R2", (5,0), (5,-5), variant:"ieee", i:$i_2$, label:$R_2$)
+
+    resistor("R", (7.5,0), (7.5,-5), variant:"ieee", i:$i_3$, label:$R_3$)
+
+    cell("V2", (10,0), (10,-5), i:$i_4$, label:$V_2$)
+
+    resistor("R4", (7.5, -5), (10,-5), variant:"ieee", label:$R_4$)
+
+    wire((0,0),(10,0))
+    wire((0,-5),(7.5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+
+
+Facendo il parallelo tra $R_1$ e $R_2$ definisco $R_(1 2) = (R_1 R_2)/(R_1 + R_2)$ e quindi possiamo riscrivere il circuito nella sua forma più semplificata.
+
+#zap.circuit({
+    import zap: *
+
+    isource("I1", (0, -5), (0, 0), label:$I_1$, i:$i_n$)
+
+    resistor("Re", (2.5,0), (2.5,-5), variant:"ieee", i:$i_1$, label:$R_(1 2)$)
+
+    resistor("R", (5,0), (5,-5), variant:"ieee", i:$i_3$, label:$R_3$)
+
+    cell("V2", (7.5,0), (7.5,-5), i:$i_2$, label:$V_2$)
+
+    resistor("R4", (5, -5), (7.5,-5), variant:"ieee", label:$R_4$)
+
+    wire((0,0),(7.5,0))
+    wire((0,-5),(5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+
+A queso punto le equazioni delle maglie e dei oi formano il sistema:
+
+$
+  cases(
+    i_n = 1_1 + i_2 +i_3,
+    V_2 = R_4 i_2 - i_3 R_3,
+    i_1 R_(1 2) = i_3 R_3
+  )
+$ <sys_1>
+
+dove: $i_n = V_1 / R_1$. 
+$
+  => V_1 / R_1 = V_2 / R_4 + R_3 / R_4 i_3 + i_3 + R_3 / R_(1 2) i_3 \
+  => V_1 / R_1 - V_2 / R_4 = i_3 (R_3 / R_4 + 1 + (R_3 (R_1 + R_2))/(R_1 R_2)) \
+  => (R_4 V_1 - V_2 R_1)/(R_1 R_4) = i_3 ((R_1 R_2 R_3 + R_1 R_2 R_4 + R_3 R_4 (R_1 + R_ 2))/(R_1 R_2 R_4))
+$
+
+E così si ottiene $i_3 = (R_2(R_4 V_1 - R_1 V_2))/(R_1 R_2 R_3 + R_1 R_2 R_4 + R_3 R_4 (R_1 + R_2))$ e sostituendo i valori: $i_3 = 0.00316$ A
+
+= Esercizio 2
+
+Come mostrato, il circuito si può semplificare nella seguente forma
+
+#zap.circuit({
+    import zap: *
+
+    isource("I1", (0, -5), (0, 0), label:$I_1$, i:$i_n$)
+
+    resistor("Re", (2.5,0), (2.5,-5), variant:"ieee", i:$i_1$, label:$R_(1 2)$)
+
+    resistor("R", (5,0), (5,-5), variant:"ieee", i:$i_3$, label:$R_3$)
+
+    cell("V2", (7.5,0), (7.5,-5), i:$i_2$, label:$V_2$)
+
+    resistor("R4", (5, -5), (7.5,-5), variant:"ieee", label:$R_4$)
+
+    wire((0,0),(7.5,0))
+    wire((0,-5),(5,-5))
+
+    node("A", (7.5,0), label:"B")
+
+    node("B", (5,-5), label: (content: "A", anchor:"south"))
+})
+
+La $V_(t h)$ è per definiione la d.d.p. tra i capi AB ovvero $V_(t h) = V_2 - R_4 i_2$. $i_2$ si trova facilmente dal sistema @sys_1:
+$i_2 = (V_2 + R_3 i_3)/(R_4)$\
+$=> V_(t h) = V_2 - V_2 - R_3 i_3 = -R_3 i_3$
+che nella forma estesa:
+$V_(t h) = - (R_3R_2(R_4 V_1 - R_1 V_2))/(R_1 R_2 R_3 + R_1 R_2 R_4 + R_3 R_4 (R_1 + R_2))$ sostituendo i valori $V_(t h) = -2.151$V
+
+Per la il calcolo della resistenza di Thevenenin si shortano i generatori di d.d.p. e si aprono i generatori di corrente, il circuito allora risulta essere:
+
+#zap.circuit({
+    import zap: *
+
+    //isource("I1", (0, -5), (0, 0), label:$I_1$, i:$i_n$)
+
+    resistor("Re", (2.5,0), (2.5,-5), variant:"ieee", label:$R_(1 2)$)
+
+    resistor("R", (5,0), (5,-5), variant:"ieee", label:$R_3$)
+
+    //cell("V2", (7.5,0), (7.5,-5), i:$i_2$, label:$R_v$)
+
+    resistor("R4", (5, -5), (7.5,-5), variant:"ieee", label:$R_4$)
+
+    wire((2.5,0),(7.5,0))
+    wire((2.5,-5),(5,-5))
+    wire((7.5, 0),(7.5,-5))
+
+    node("A", (7.5,0), label:"B")
+
+    node("B", (5,-5), label: (content: "A", anchor:"south"))
+})
+
+dalla quale si vede subito che $R_(A B)$ è il parallelo tra $R_(1 2)$, $R_3$ e $R_4$. Quindi $R_(t h) = (R_1R_2R_3R_4)/(R_2R_3R_4 + R_1 R_3R_4+ R_1R_2R_4 + R_1R_2R_3)$ e sostituendo i valori: $R_(t h) = 177.1 Omega$
+
+= Esercizio 3
+
+Dall' esercizio precedente si è mostrato come il circuto di partanza è equivalente a 
+
+#align(center, grid(
+  columns: 3,
+  column-gutter: 1cm,
+  align: horizon,
+
+  // Thévenin
+  zap.circuit({
+    import zap: *
+
+    cell("Vth", (0,-2.5), (0,0), label: $V_(t h)$)
+    resistor("Rth", (0,-2.5), (2,-2.5), variant: "ieee", label: $R_(t h)$)
+    wire((0,0), (2,0))
+
+    node("A", (2,-2.5), label: "A")
+    node("B", (2,0), label: "B")
+  }),
+
+  // freccia di equivalenza
+  $ <==> $,
+
+  // Norton
+  zap.circuit({
+    import zap: *
+
+    isource("IN", (0,-2.5), (0,0), label: $I_N$, i:$i_N$)
+    resistor("RN", (2,0), (2,-2.5), variant: "ieee", label: $R_N$)
+    wire((0,0), (2,0))
+    wire((0,-2.5), (2,-2.5))
+
+    node("A", (2,-2.5), label: (content: "A", anchor: "south"))
+    node("B", (2,0), label: "B")
+  }),
+))
+
+Possiamo riconvertire questo generatore di Thevenin reale in un generatore di Norton reale
+
+$
+  cases(
+    I_N = V_(t h) / R_(t h),
+    R_N = R_(t h)
+  )
+$
+$
+  I_N = (R_3R_2(R_4 V_1 - R_1 V_2)(R_2R_3R_4 + R_1 R_3R_4+ R_1R_2R_4 + R_1R_2R_3))/((R_1 R_2 R_3 + R_1 R_2 R_4 + R_3 R_4 (R_1 + R_2))R_1R_4)\
+  R_N = (R_1R_2R_3R_4)/(R_2R_3R_4 + R_1 R_3R_4+ R_1R_2R_4 + R_1R_2R_3)
+$
+Numericamente: $I_N = 12.15$ mA, $R_N = 177.1 Omega$
