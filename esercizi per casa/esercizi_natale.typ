@@ -202,3 +202,188 @@ $
   R_N = (R_1R_2R_3R_4)/(R_2R_3R_4 + R_1 R_3R_4+ R_1R_2R_4 + R_1R_2R_3)
 $
 Numericamente: $I_N = 12.15$ mA, $R_N = 177.1 Omega$
+
+= Esercizio 4
+
+#zap.circuit({
+    import zap: *
+
+    isource("I1", (0, -5), (0, 0), label:$I_1$)
+
+    resistor("R1", (0,0), (5,0), variant:"ieee", i:"i1", label:$R_1$)
+
+    resistor("R2", (5,0), (0,-5), variant:"ieee", i:"i2", label:$R_2$)
+
+    resistor("R", (5,0), (5,-5), variant:"ieee", i:$i_3$, label:$R_3$)
+
+    cell("V2", (7.5,0), (7.5,-5), i:$i_4$, label:$V_2$)
+
+    resistor("R4", (5, -5), (7.5,-5), variant:"ieee", label:$R_4$)
+
+    wire((5,0),(7.5,0))
+    wire((0,-5),(5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+
+Una delle variabili $i$ è nota ora (al contrario dell'Esercizio 1)ovvero $i_1$. In questo caso mi conviene risolvere il sistema di tre equazioni:
+
+$
+  cases(
+    V_2 = -R_3 i_3 + R_4 i_4,
+    R_3 i_3 = R_2 i_2,
+    i_1 = i_2 + i_3 + i_4
+  )
+$
+$
+  => i_1 = R_3/R_2 i_3 + i_3 + V_2/R_4 + R_3/R_4 i_3\
+  => i_1 - V_2/R_4 = i_3((R_4R_3+R_2R_4+R_3R_2)/(R_2R_4))
+$
+
+$
+  => i_3 = (R_2R_4)/(R_4R_3+R_2R_4+R_3R_2) dot (i_1 - V_2/R_4)
+$
+Numericamente: $i_3 = -1.124$ mA il segno meno mi fa' capire che il circuito è in realtà
+
+#zap.circuit({
+    import zap: *
+
+    isource("I1", (0, -5), (0, 0), label:$I_1$)
+
+    resistor("R1", (0,0), (5,0), variant:"ieee", i:"i1", label:$R_1$)
+
+    resistor("R2", (5,0), (0,-5), variant:"ieee", i:"i2", label:$R_2$)
+
+    resistor("R", (5,-5), (5,0), variant:"ieee", i:$i_3$, label:$R_3$)
+
+    cell("V2", (7.5,0), (7.5,-5), i:$i_4$, label:$V_2$)
+
+    resistor("R4", (5, -5), (7.5,-5), variant:"ieee", label:$R_4$)
+
+    wire((5,0),(7.5,0))
+    wire((0,-5),(5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+
+= Esercizio 5
+
+#zap.circuit({
+    import zap: *
+
+    acvsource("V1", (0, -5), (0, 0), label:$V_1$)
+
+    resistor("R1", (0,0), (5,0), variant:"ieee", label:$R_1$)
+
+    capacitor("C", (5,0), (0,-5), variant:"ieee", label:$C$)
+
+    resistor("R3", (5,0), (5,-5), variant:"ieee", label:$R_3$)
+
+    cell("V2", (7.5,0), (7.5,-5), label:$V_2$)
+
+    resistor("R4", (5, -5), (7.5,-5), variant:"ieee", label:$R_4$)
+
+    wire((5,0),(7.5,0))
+    wire((0,-5),(5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+
+Per analizzare il circuito che ha sia una parte in continua che una parte in alaternata (posso permettermi di dire alternata date le richieste del problema) applico il principio di sovrapposizione.
+
+== Parte continua($V_2$)
+
+Shorto il generatore $V_1$ e considero il ramo del condensatore come aperto, arrivamo al seguente circuito.
+
+#zap.circuit({
+    import zap: *
+
+    //acvsource("V1", (0, -5), (0, 0), label:$V_1$)
+
+    resistor("R1", (0,-5), (0,0), variant:"ieee", i:$i_1$, label:$R_1$)
+
+    //capacitor("C", (5,0), (0,-5), variant:"ieee", label:$C$)
+
+    resistor("R3", (2.5,-5), (2.5,0), variant:"ieee", i:$i_3$,label:$R_3$)
+
+    cell("V2", (5,0), (5,-5), label:$V_2$)
+
+    resistor("R4", (5, -5), (2.5,-5), variant:"ieee", i:$i_4$,label:$R_4$)
+
+    wire((5,0),(0,0))
+    wire((0,-5),(2.5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+
+$R_1$ e $R_3$ formano un partitore di corrente: la orrente totale $I = V_2 / (R_4 + (R_1R_3)/(R_1+R_3))$ viene divisa tra $R_1$ e $R_3$ ottenendo quindi: $i_3^(D C) = V_2 / (R_4 + (R_1R_3)/(R_1+R_3)) dot R_1/(R_1+R_3)$
+
+== Parte alternata($V_1$)
+
+Shorto il ceneratore di d.d.p. $V_2$ e passo al dominio delle frequenze dove:
+$
+  R_1 arrow.r.long.bar Z_1 = R_1 \
+  C   arrow.r.long.bar Z_2 = 1/(j omega C) \
+  R_2 arrow.r.long.bar Z_2 = R_2 \
+  R_3 arrow.r.long.bar Z_3 = R_3 \
+$
+
+#zap.circuit({
+    import zap: *
+
+    acvsource("V1", (0, -5), (0, 0), label:$V_1$)
+
+    resistor("R1", (0,0), (5,0), label:$Z_1$, i:$i_1$)
+
+    resistor("C", (5,0), (0,-5), label:$Z_2$, i:$i_2$)
+
+    resistor("R3", (5,0), (5,-5), label:$Z_3$, i:$i_3$)
+
+    //cell("V2", (7.5,0), (7.5,-5), label:$V_2$)
+
+    resistor("R4", (7.5,0), (7.5,-5), label:$Z_4$, i:$i_4$)
+
+    wire((5,0),(7.5,0))
+    wire((0,-5),(7.5,-5))
+
+    //node("A", (5,0), label:"A")
+
+    //node("B", (5,-5), label: (content: "B", anchor:"south"))
+})
+Dove i versi delle correnti sono totalmente arbitrari. Troviamo quinndi le seguenti equazioni
+
+$
+  cases(
+    V_1 = Z_1 i_1 + Z_2 i_2,
+    Z_3 i_3 = Z_4 i_4,
+    Z_3 i_3 = Z_2 i_2,
+    i_1 = i_2 + i_3 + i_4 
+  )
+$
+$ 
+  =>V_1/Z_1 - Z_2/Z_1 i_2 = i_2 + i_3 + i_4 => V_1/Z_1 = i_2 (1 + Z_2/Z_1) + i_3 + i_4 \
+  => V_1 / Z_1 = i_3 (Z_3/Z_2 + Z_3/Z_1 + 1) + i_4 => V_1/Z_1 = i_3 (Z_3/Z_2 + Z_3/Z_1 + Z_3/Z_4 + 1) 
+$
+
+Si ottiene quindi $i_3^(A C) = V_1 / (Z_1(Z_3/Z_2 + Z_3/Z_1 + Z_3/Z_4 + 1))$
+
+La richiesta era trovare l'ampiezza e quindi il modulo di $i_3^(A C)$; il modulo di $V_1$ è proprio $A$ (dato del problema) mentre il modulo del denominatore è:
+
+$
+  |Z_1Z_3/Z_2 + Z_3 + (Z_3 Z_1)/Z_4 + Z_1| = |R_1 R_3 j omega C +R_3 + (R_3R_1)/R_4 + R_1| \
+  = sqrt((R_1R_3 omega C)^2 + (R_3 + (R_1R_3)/R_4 + R_1)^2) 
+$
+
+Quindi l'ampiezza di $i_3^(A C)$ ovvero $|i_3^(A C)| = A/(sqrt((R_1R_3 omega C)^2 + (R_3 + (R_1R_3)/R_4 + R_1)^2) )$. Ora c'è da fare un'osservazione: se volessi trovare solo l'andamento nel tempo di $i_3$ dovrei sommare (anzi sottrarre dato che le correnti sono di segno opposto) $i_3^(D C) - i_3^(A C)$. Io però sono interessato alla sola ampiezza e $i_3^(D C)$ mi genera un offset, pertanto l'ampiezza di $i_3$ è uguale ll'ampiezza di $i_3^(A C)$ ovvero:
+$
+  |i_3| = A/(sqrt((R_1R_3 omega C)^2 + (R_3 + (R_1R_3)/R_4 + R_1)^2) )
+$
+Numericamente: $|i_3| = 3.57$ mA
