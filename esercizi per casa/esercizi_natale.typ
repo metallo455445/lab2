@@ -387,3 +387,69 @@ $
   |i_3| = A/(sqrt((R_1R_3 omega C)^2 + (R_3 + (R_1R_3)/R_4 + R_1)^2) )
 $
 Numericamente: $|i_3| = 3.57$ mA
+
+= Esercizio 6 & 7
+
+Passando nel dominio delle frequenze
+
+#align(center, grid(
+  columns: 3,
+  column-gutter: 1cm,
+  align: horizon,
+
+  // Thévenin
+  zap.circuit({
+  import zap: *
+
+  capacitor("Cac", (0,0),(2.5,0), label:$C_(a c)$)
+
+  resistor("R", (2.5,0),(2.5,-2.5), variant:"ieee", label:$R_0$)
+
+  capacitor("C0", (5,0),(5,-2.5), variant:"ieee", label:$C_0$)
+
+  wire((2.50,0),(5,0))
+  wire((0,-2.5),(5,-2.5))
+
+  }),
+
+  // freccia di equivalenza
+  $ <==> $,
+
+  // Norton
+  zap.circuit({
+  import zap: *
+
+  resistor("Cac", (0,0),(2.5,0), label:$Z_(a c)$)
+
+  resistor("R", (2.5,0),(2.5,-2.5), label:$Z_R$)
+
+  resistor("C0", (5,0),(5,-2.5), label:$Z_C$)
+
+  wire((2.50,0),(5,0))
+  wire((0,-2.5),(5,-2.5))
+
+  }),
+))
+
+L'impedenza totle di ingresso dell'oscilloscopio sarà: $Z_(i n) = Z_(a c) + (Z_R Z_C)/(Z_R +Z_C)$
+$
+  => Z_(i n) = 1/(j omega C_(a c))+ (R_0/(j omega C_0))/(R_0 + 1/(j omega C_0)) = 1/(j omega C_(a c)) + R_0/(j omega C_0) dot (j omega C_0)/(R_0 j omega C_0 +1)\
+  => Z_(i n) = 1/(j omega C_(a c))+ (R_0)/(R_0 j omega C_0 + 1) = (R_0 j omega C_0 + 1 + R_0 j omega C_(a c))/(j omega C_(a c)(R_0 j omega C_0 + 1)) \
+  => Z_(i n) = (1 + R_0 j omega (C_0 + C_(a c)))/(j omega C_(a c)(R_0 j omega C_0 + 1)) \
+  => |Z_(i n)| = (sqrt(1 + [omega R_0(C_0 + C_(a c))]^2))/(C_(a c)omega sqrt(1+(R_0 omega C_0)^2))
+$
+I risultati numerici sono riportati nella seguente tabella, sia per l'esercizio 6 che per l'esercizio 7 (dove cambia semplicemente il valore di $R_0$)
+
+#show table.cell.where(y: 0): set text(weight: "bold")
+
+#figure(
+  table(
+    columns: 5,
+    stroke: none,
+
+    table.header[][$f_1$][$f_2$][$f_3$][$f_4$],
+    [$R_0 = 1$M $Omega$], [$1.00$ M$Omega$], [$988$ k$Omega$], [$537$ k$Omega$],[$6.37$ k$Omega$],
+    [$R_0 = 50$ $ Omega$], [$15.9$ k$Omega$], [$1.57$ k$Omega$], [$89.6  $ $Omega$], [$0.318 $ $ Omega$],
+  ),
+  caption: [Tabella dei risultati degli Esercizi 6 e 7 dove $f_1$, $f_2$, $f_3$ e $f_4$ sono rispettivamente: $0.10$ kHz, $1.0$ kHz, $10$ kHz e $1.0$ MHz ],
+) 
